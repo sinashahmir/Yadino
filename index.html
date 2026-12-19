@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7456e8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>یادینو | کتابخانه هوشمند زبان</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{color-scheme:light;--bg:#f5f5fb;--card:#ffffff;--text:#24253c;--muted:#777e99;--primary:#7355e8;--soft:#eeeaff;--border:#e8e9f3;--green:#099b78;--red:#e65370;--orange:#c68218;--shadow:0 8px 28px #3935650b;--nav:#ffffffed}
+body.dark{color-scheme:dark;--bg:#10111c;--card:#1b1d2e;--text:#f0f1ff;--muted:#a1a7c5;--primary:#b19aff;--soft:#30294d;--border:#2d3049;--green:#37d3ae;--red:#ff849b;--orange:#ffc363;--shadow:0 10px 30px #0002;--nav:#1b1d2ef2}
+body{background:var(--bg);color:var(--text);font-family:"Vazirmatn",Tahoma,sans-serif;line-height:1.9;min-height:100vh;transition:background .3s,color .3s}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;border:0;color:inherit;background:none;transition:transform .18s,background .2s;touch-action:manipulation}
+button:active{transform:scale(.96)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+input,textarea,select{width:100%;padding:13px 15px;font-size:16px;color:var(--text);background:var(--bg);border:1.5px solid var(--border);border-radius:15px;outline:none;min-width:0}
+input:focus,textarea:focus,select:focus{border-color:var(--primary);box-shadow:0 0 0 4px #8055e814}
+input::placeholder,textarea::placeholder{color:var(--muted);font-size:14px}
+textarea{resize:vertical;min-height:85px;line-height:2}
+label{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin:16px 0 7px}
+h1,h2,h3{font-weight:800;line-height:1.65}
+h2{font-size:19px}
+small,.muted{color:var(--muted);font-size:12px}
+[hidden]{display:none!important}
+.en{font-family:"Inter","Vazirmatn",sans-serif}
+.app{width:min(100% - 32px,950px);margin:auto;padding-bottom:145px}
+.flex{display:flex;align-items:center;gap:10px}
+.between{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.wrap{flex-wrap:wrap}
+.grow{flex:1;min-width:0}
+.mt{margin-top:16px}
+.full{width:100%}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:23px;padding:20px;box-shadow:var(--shadow)}
+.primary{color:white;font-size:14px;font-weight:700;background:linear-gradient(135deg,#9074fa,#6544da);padding:13px 20px;border-radius:16px;box-shadow:0 7px 18px #7355e823}
+.secondary{color:var(--primary);background:var(--soft);border-radius:15px;padding:12px 17px;font-size:14px;font-weight:600}
+.danger{color:var(--red)!important;background:#ed537216!important}
+.icon{width:43px;height:43px;display:grid;place-items:center;border-radius:15px;background:var(--card);color:var(--text);border:1px solid var(--border);font-size:20px;flex-shrink:0}
+.link{font-size:13px;color:var(--primary);font-weight:650}
+.page{display:none}
+.page.active{display:block;animation:fade .28s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:26px 0 14px;gap:10px}
+header{display:flex;justify-content:space-between;align-items:center;padding:24px 0;padding-top:max(24px,env(safe-area-inset-top))}
+.logo{width:51px;height:51px;border-radius:18px;display:grid;place-items:center;color:white;font-size:29px;background:linear-gradient(145deg,#a98aff,#6b4be5);box-shadow:0 8px 22px #7355e838}
+.brand h1{font-size:27px;font-weight:900;letter-spacing:-1px;line-height:1.25}
+.brand small{font-size:11px}
+.hero{position:relative;overflow:hidden;border-radius:29px;padding:30px;color:white;background:radial-gradient(circle at 12% 20%,#ffffff25,transparent 40%),linear-gradient(125deg,#5d40d0,#7957e9,#a383fd);box-shadow:0 14px 35px #7355e834}
+.hero:before{content:"";position:absolute;width:240px;height:240px;border:35px solid #ffffff0b;border-radius:50%;left:-100px;top:-130px;pointer-events:none}
+.hero h2{font-size:24px;margin:8px 0}
+.hero p{font-size:14px;opacity:.9}
+.hero small{color:#ffffffdb}
+.hero-button{background:white;color:#6745db;padding:12px 22px;border-radius:15px;font-size:14px;font-weight:750;margin-top:18px}
+.ring{width:125px;height:125px;border-radius:50%;display:grid;place-items:center;flex-shrink:0}
+.ring-center{width:106px;height:106px;border-radius:50%;background:#8667ed;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-center strong{font-size:28px;font-weight:850}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.stat{padding:18px;background:var(--card);border:1px solid var(--border);border-radius:22px;box-shadow:var(--shadow)}
+.stat-symbol{display:grid;place-items:center;background:var(--soft);width:42px;height:42px;border-radius:14px;font-size:21px;margin-bottom:9px}
+.stat strong{display:block;font-size:27px;line-height:1.5;font-weight:850}
+.track{height:9px;overflow:hidden;border-radius:30px;background:var(--border)}
+.bar{height:100%;background:linear-gradient(90deg,#a88cff,#6e50e7);width:0;border-radius:30px;transition:width .5s}
+.boxes{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.box{padding:17px 3px;background:var(--card);border:1px solid var(--border);border-top:4px solid var(--box);border-radius:19px;box-shadow:var(--shadow);text-align:center}
+.box strong{font-size:25px;display:block;color:var(--box)}
+.box span{display:block;font-size:13px}
+.shortcut{width:100%;display:flex;align-items:center;gap:14px;text-align:right;margin-top:12px;padding:16px}
+.shortcut .symbol{width:47px;height:47px;border-radius:16px;display:grid;place-items:center;font-size:23px;background:var(--soft)}
+.shortcut strong{font-size:15px;display:block}
+.shortcut b{color:var(--primary);font-size:19px}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:14px 1px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{white-space:nowrap;padding:9px 16px;background:var(--card);border:1px solid var(--border);border-radius:13px;color:var(--muted);font-size:13px}
+.tab.active{background:var(--primary);color:white;border-color:transparent}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.list{display:flex;flex-direction:column;gap:12px;margin-top:15px}
+.item{padding:17px;border-radius:21px;background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow)}
+.item h3{font-size:19px;font-weight:650;font-family:"Inter","Vazirmatn",sans-serif;overflow-wrap:anywhere;text-align:right}
+.item p{font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:5px}
+.item .example{font-size:13px;color:var(--muted);line-height:1.9}
+.actions{display:flex;gap:7px;margin-top:13px;padding-top:12px;border-top:1px solid var(--border)}
+.actions button{background:var(--bg);border-radius:12px;padding:7px 12px;font-size:13px;color:var(--muted)}
+.actions .starred{color:#e5a22c;background:#e5a22c16}
+.actions .delete{margin-right:auto}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.badge{display:inline-block;padding:4px 10px;font-size:11px;font-weight:550;border-radius:9px;background:var(--soft);color:var(--primary);overflow-wrap:anywhere}
+.badge.pending{background:#e8a33920;color:var(--orange)}
+.badge.ready{background:#12ab8317;color:var(--green)}
+.empty{text-align:center;padding:42px 15px;background:var(--card);border-radius:23px;border:1px dashed var(--border)}
+.empty .big{font-size:48px}
+.empty p{color:var(--muted);font-size:14px;margin:9px 0 18px}
+.flash{perspective:1200px;cursor:pointer;margin-top:20px}
+.flash-inner{display:grid;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.flash.flip .flash-inner{transform:rotateY(180deg)}
+.face{grid-area:1/1;min-height:350px;min-width:0;background:var(--card);border:1px solid var(--border);border-radius:30px;box-shadow:var(--shadow);padding:28px 20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.face.back{transform:rotateY(180deg);background:linear-gradient(145deg,var(--card),var(--soft));border:2px solid var(--primary)}
+.face h2{font-size:clamp(24px,5vw,38px);font-family:"Inter","Vazirmatn",sans-serif;max-width:100%;overflow-wrap:anywhere;white-space:pre-wrap;margin:23px 0;line-height:1.8}
+.face h2.long{font-size:18px;font-weight:500;text-align:start}
+.face p{overflow-wrap:anywhere;max-width:100%;white-space:pre-wrap}
+.answers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:17px}
+.answers button{font-size:14px;font-weight:700;border-radius:18px;padding:15px 3px}
+.answers small{display:block;color:inherit;font-weight:400}
+.again{background:#e6537019;color:var(--red)}
+.hard{background:#e7a3261e;color:var(--orange)}
+.good{background:#12ab831b;color:var(--green)}
+.note-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:15px}
+.note{position:relative;border-right:4px solid var(--note);overflow:hidden}
+.note h3{overflow-wrap:anywhere;font-size:17px}
+.note-text{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;line-height:2.1;font-size:14px;font-family:"Inter","Vazirmatn",sans-serif;margin:14px 0}
+.note-body{white-space:pre-wrap;overflow-wrap:anywhere;line-height:2.3;font-size:16px;font-family:"Inter","Vazirmatn",sans-serif;margin:20px 0}
+.pin{font-size:20px;filter:grayscale(1);opacity:.45}
+.pin.active{filter:none;opacity:1}
+.colors{display:flex;gap:15px;padding:8px 3px;flex-wrap:wrap}
+.color{width:33px;height:33px;border-radius:50%;background:var(--color);border:3px solid var(--card)}
+.color.selected{outline:2px solid var(--color);outline-offset:2px}
+.color.selected:after{content:"✓";color:white;font-weight:750}
+.calendar{direction:ltr;display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);grid-auto-columns:1fr;gap:4px;margin:18px 0}
+.day{aspect-ratio:1;border-radius:4px;background:var(--border);min-width:0}
+.day[data-level="1"]{background:#d9cefc}
+.day[data-level="2"]{background:#b39bfa}
+.day[data-level="3"]{background:#9475f3}
+.day[data-level="4"]{background:#6845dc}
+.day.today{outline:2px solid var(--primary);outline-offset:1px}
+.legend{display:flex;gap:5px;align-items:center;direction:ltr}
+.legend .day{width:13px}
+dialog{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:27px;padding:24px;margin:auto;width:min(100% - 26px,510px);max-height:92dvh;overflow-y:auto;box-shadow:0 30px 90px #17142e30}
+dialog[open]{animation:fade .22s ease}
+dialog::backdrop{background:#14142d65;backdrop-filter:blur(7px)}
+#reader{width:min(100% - 26px,660px)}
+#readerTitle{overflow-wrap:anywhere}
+#noteBody{min-height:220px}
+#bulkText{min-height:230px}
+.check{display:flex;justify-content:flex-start;align-items:center;gap:10px}
+.check input{width:19px;height:19px;accent-color:var(--primary);box-shadow:none}
+.menu-option{display:flex;align-items:center;gap:15px;width:100%;padding:15px;background:var(--bg);border-radius:18px;margin-top:12px;text-align:right}
+.menu-option span{font-size:25px}
+.menu-option strong{display:block}
+.toast{position:fixed;left:50%;bottom:113px;transform:translate(-50%,20px);background:#29263f;color:white;padding:13px 20px;border-radius:16px;font-size:13px;width:max-content;max-width:90%;opacity:0;visibility:hidden;transition:.3s;z-index:100}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+nav{position:fixed;bottom:max(15px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(calc(100% - 24px),600px);background:var(--nav);backdrop-filter:blur(22px);border:1px solid var(--border);border-radius:26px;padding:10px 7px;display:flex;align-items:center;box-shadow:0 12px 40px #2523441c;z-index:50}
+.nav-button{flex:1;display:flex;align-items:center;flex-direction:column;justify-content:center;gap:3px;color:var(--muted);padding:7px 0;border-radius:16px;font-size:12px}
+.nav-button.active{background:var(--soft);color:var(--primary);font-weight:700}
+.nav-button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.add-main{width:58px;height:58px;flex-shrink:0;border-radius:21px;margin:-28px 8px 0;font:36px Arial;color:white;background:linear-gradient(145deg,#a688ff,#6847e1);box-shadow:0 9px 24px #7456e850}
+.settings-panel{margin-top:15px}
+.settings-panel p{font-size:13px;color:var(--muted);margin:10px 0}
+@media(max-width:600px){
+.app{width:calc(100% - 28px)}
+.hero{padding:22px 17px;border-radius:25px}
+.hero h2{font-size:18px}
+.hero p{font-size:12px}
+.hero-button{padding:11px 17px;font-size:13px}
+.ring{width:99px;height:99px}
+.ring-center{width:83px;height:83px}
+.ring-center strong{font-size:22px}
+.stat{padding:13px;border-radius:19px}
+.stat strong{font-size:23px}
+.stats{gap:8px}
+.stat small{font-size:11px}
+.boxes{gap:6px}
+.box{padding:13px 2px;border-radius:15px}
+.box strong{font-size:22px}
+.box span{font-size:11px}
+.box small{font-size:10px}
+.note-grid{grid-template-columns:1fr}
+.nav-button{font-size:11px}
+dialog{padding:21px}
+.face{min-height:320px}
+.panel{padding:17px}
+.actions{flex-wrap:wrap}
+.actions button{padding:7px 10px}
+.brand h1{font-size:25px}
+.section-head h2{font-size:17px}
+.calendar{gap:3px}
+}
+@media(max-width:350px){
+.ring{width:80px;height:80px}
+.ring-center{width:67px;height:67px}
+.ring-center strong{font-size:19px}
+.hero h2{font-size:16px}
+.brand small{display:none}
+.add-main{width:49px;height:49px;margin-left:4px;margin-right:4px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<header>
+<div class="flex">
+<div class="logo">✦</div>
+<div class="brand"><h1>یادینو</h1><small>هر روز، یک قدم جلوتر</small></div>
+</div>
+<div class="flex">
+<button class="icon" id="themeButton" aria-label="تغییر حالت نمایش" onclick="toggleTheme()">☾</button>
+<button class="icon" aria-label="تنظیمات" onclick="go('settings')">⚙</button>
+</div>
+</header>
+
+<section class="page active" id="home">
+<div class="hero between">
+<div class="grow">
+<small id="todayDate"></small>
+<h2>سلام، آماده یادگیری؟</h2>
+<p id="homeMessage"></p>
+<button class="hero-button" onclick="startReview()">شروع مرور ←</button>
+</div>
+<div class="ring" id="ring">
+<div class="ring-center"><strong id="mastery">۰٪</strong><small>تسلط</small></div>
+</div>
+</div>
+
+<div class="stats">
+<div class="stat"><div class="stat-symbol">📚</div><strong id="totalCount">۰</strong><small>کل لغات</small></div>
+<div class="stat"><div class="stat-symbol" style="background:#13b89019">🏆</div><strong id="learnedCount">۰</strong><small>جعبه پنجم</small></div>
+<div class="stat"><div class="stat-symbol" style="background:#e9a33320">🔥</div><strong id="streakCount">۰</strong><small>روز متوالی</small></div>
+</div>
+
+<div class="panel mt">
+<div class="between">
+<strong>هدف مطالعه امروز</strong>
+<button class="link" id="goalText" onclick="go('settings')"></button>
+</div>
+<div class="track mt"><div class="bar" id="goalBar"></div></div>
+<p class="muted mt" id="goalMessage"></p>
+</div>
+
+<div class="section-head"><h2>جعبه‌های یادگیری</h2><small>مرور لایتنر</small></div>
+<div class="boxes" id="boxes"></div>
+
+<div class="section-head"><h2>دسترسی سریع</h2></div>
+
+<button class="panel shortcut" onclick="openLibrary('inbox')">
+<div class="symbol" style="background:#e9a33320">📥</div>
+<div class="grow"><strong>صندوق لغات</strong><small>کلمات و عبارت‌های بدون معنی</small></div>
+<b id="inboxCount">۰</b>
+</button>
+
+<button class="panel shortcut" onclick="go('notes')">
+<div class="symbol">📝</div>
+<div class="grow"><strong>دفترچه نکات زبان</strong><small>گرامر و نکات آموزشی</small></div>
+<b id="notesCount">۰</b>
+</button>
+
+<button class="panel shortcut" onclick="openLibrary('phrase')">
+<div class="symbol" style="background:#438af51c">💬</div>
+<div class="grow"><strong>جملات و اصطلاحات</strong><small>عبارت‌های کاربردی مکالمه</small></div>
+<b id="phraseCount">۰</b>
+</button>
+
+<div class="section-head"><h2>تقویم مطالعه</h2><small>۹۱ روز اخیر</small></div>
+<div class="panel">
+<div class="between"><small id="activityText"></small><span>📊</span></div>
+<div id="calendar" class="calendar"></div>
+<div class="between">
+<small>فعالیت کمتر</small>
+<div class="legend">
+<div class="day"></div>
+<div class="day" data-level="1"></div>
+<div class="day" data-level="2"></div>
+<div class="day" data-level="3"></div>
+<div class="day" data-level="4"></div>
+</div>
+<small>فعالیت بیشتر</small>
+</div>
+<p id="calendarInfo" class="muted mt"></p>
+</div>
+
+<div class="section-head"><h2>آخرین کارت‌ها</h2><button class="link" onclick="openLibrary()">مشاهده همه ←</button></div>
+<div class="list" id="recentList"></div>
+</section>
+
+<section id="library" class="page">
+<div class="section-head"><h2>کتابخانه من</h2><button class="primary" onclick="openAddMenu()">+ افزودن</button></div>
+<input type="search" id="search" placeholder="جست‌وجو در لغات، معانی و مثال‌ها...">
+<div class="tabs" id="libraryTabs"></div>
+<div class="filters">
+<select id="categoryFilter" aria-label="دسته‌بندی"></select>
+<select id="boxFilter" aria-label="جعبه">
+<option value="">همه جعبه‌ها</option>
+<option value="due">آماده مرور</option>
+<option value="1">جعبه اول</option>
+<option value="2">جعبه دوم</option>
+<option value="3">جعبه سوم</option>
+<option value="4">جعبه چهارم</option>
+<option value="5">جعبه پنجم</option>
+</select>
+</div>
+<div class="between mt"><small id="libraryCount"></small><button class="link" onclick="openBulk()">افزودن گروهی</button></div>
+<div id="libraryList" class="list"></div>
+</section>
+
+<section id="review" class="page">
+<div class="section-head"><h2>مرور هوشمند</h2><button class="link" onclick="go('home')">پایان مرور</button></div>
+<div class="filters">
+<select id="reviewType" aria-label="نوع کارت">
+<option value="all">همه کارت‌ها</option>
+<option value="word">لغات</option>
+<option value="phrase">جملات</option>
+<option value="note">نکات زبان</option>
+<option value="favorite">ستاره‌دارها</option>
+</select>
+<select id="reviewDirection" aria-label="جهت مرور">
+<option value="normal">مرور عادی</option>
+<option value="reverse">مرور معکوس</option>
+</select>
+</div>
+
+<div id="reviewContent">
+<div class="between mt"><small id="reviewCounter"></small><span id="reviewBox" class="badge"></span></div>
+<div class="track mt"><div class="bar" id="reviewBar"></div></div>
+<div id="flash" class="flash" role="button" tabindex="0" aria-label="نمایش پاسخ">
+<div class="flash-inner">
+<div class="face">
+<span id="frontTag" class="badge"></span>
+<h2 id="frontText" dir="auto"></h2>
+<small>برای دیدن پاسخ کارت را لمس کن</small>
+</div>
+<div class="face back">
+<span class="badge">پاسخ</span>
+<h2 id="backText" dir="auto"></h2>
+<p id="backExample" dir="auto" class="muted en"></p>
+</div>
+</div>
+</div>
+<div class="flex mt">
+<button id="reviewSpeak" class="secondary grow" onclick="speakCurrent()">🔊 تلفظ</button>
+<button class="secondary grow" onclick="editCurrent()">ویرایش کارت</button>
+</div>
+<button id="reveal" class="primary full mt" onclick="flipCard()">نمایش پاسخ</button>
+<div class="answers" id="answers" hidden>
+<button class="again" onclick="answer('again')">بلد نبودم<small>۱۰ دقیقه</small></button>
+<button class="hard" onclick="answer('hard')">سخت بود<small id="hardDays"></small></button>
+<button class="good" onclick="answer('good')">بلد بودم<small id="goodDays"></small></button>
+</div>
+</div>
+
+<div class="empty mt" id="reviewEmpty" hidden>
+<div class="big">🎉</div>
+<h2>مرور تمام شد!</h2>
+<p id="reviewSummary"></p>
+<button class="primary" onclick="go('home')">بازگشت به خانه</button>
+</div>
+</section>
+
+<section id="notes" class="page">
+<div class="hero">
+<h2>دفترچه نکات من ✦</h2>
+<p id="notesMessage"></p>
+<button class="hero-button" onclick="openNote()">+ یادداشت جدید</button>
+</div>
+<input type="search" id="noteSearch" class="mt" placeholder="جست‌وجو در یادداشت‌ها...">
+<div class="tabs" id="noteTabs"></div>
+<div id="notesList" class="note-grid"></div>
+</section>
+
+<section id="settings" class="page">
+<div class="section-head"><h2>تنظیمات</h2><button class="link" onclick="go('home')">بازگشت</button></div>
+
+<div class="panel settings-panel">
+<h3>🎯 هدف روزانه</h3>
+<p>تعداد کارت‌هایی که می‌خواهی هر روز مرور کنی.</p>
+<div class="flex">
+<input id="goalInput" type="number" min="1" max="5000" value="20" aria-label="هدف روزانه">
+<button class="primary" onclick="saveGoal()">ذخیره</button>
+</div>
+</div>
+
+<div class="panel settings-panel">
+<h3>🎨 ظاهر برنامه</h3>
+<button class="secondary full mt" onclick="toggleTheme()">تغییر حالت شب و روز</button>
+</div>
+
+<div class="panel settings-panel">
+<h3>📊 آمار یادگیری</h3>
+<div id="statsDetails" class="mt"></div>
+</div>
+
+<div class="panel settings-panel">
+<h3>💾 پشتیبان‌گیری</h3>
+<p>تمام لغات، جملات، یادداشت‌ها، جعبه‌ها و آمار فعالیت را در یک فایل ذخیره کن.</p>
+<button class="primary full" onclick="exportBackup()">دانلود نسخه پشتیبان</button>
+<button class="secondary full mt" onclick="$('importFile').click()">بازیابی نسخه پشتیبان</button>
+<input type="file" id="importFile" accept=".json,application/json" hidden>
+</div>
+
+<div class="panel settings-panel">
+<h3>🧠 زمان‌بندی لایتنر</h3>
+<p>جعبه اول: ۱ روز<br>جعبه دوم: ۳ روز<br>جعبه سوم: ۷ روز<br>جعبه چهارم: ۱۴ روز<br>جعبه پنجم: ۳۰ روز</p>
+<p>پاسخ اشتباه باعث بازگشت به جعبه اول و مرور مجدد پس از ۱۰ دقیقه می‌شود.</p>
+</div>
+
+<div class="panel settings-panel">
+<h3>📖 محتوای نمونه</h3>
+<p>برای آشنایی با برنامه چند کارت و یادداشت اضافه کن.</p>
+<button class="secondary full" onclick="addSamples()">افزودن نمونه‌ها</button>
+</div>
+
+<div class="panel settings-panel">
+<h3>درباره یادینو</h3>
+<p>نسخه ۳.۰<br>اطلاعات در حافظه محلی همین مرورگر ذخیره می‌شوند. برای جلوگیری از از دست رفتن اطلاعات، مرتباً نسخه پشتیبان بگیر.</p>
+</div>
+</section>
+
+</div>
+
+<nav>
+<button class="nav-button active" data-page="home" onclick="go('home')">
+<svg viewBox="0 0 24 24"><path d="M3 10L12 3L21 10V20H15V14H9V20H3Z"/></svg>خانه
+</button>
+<button class="nav-button" data-page="library" onclick="openLibrary()">
+<svg viewBox="0 0 24 24"><path d="M4 4V20M9 4V20M14 5L20 19"/></svg>کتابخانه
+</button>
+<button class="add-main" aria-label="افزودن" onclick="openAddMenu()">+</button>
+<button class="nav-button" data-page="review" onclick="startReview()">
+<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="15" rx="3"/><path d="M7 3H17M8 13L11 16L16 10"/></svg>مرور
+</button>
+<button class="nav-button" data-page="notes" onclick="go('notes')">
+<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8H16M8 12H16M8 16H13"/></svg>نکات
+</button>
+</nav>
+
+<dialog id="addMenu">
+<div class="between"><h2>چه چیزی اضافه کنیم؟</h2><button class="icon" onclick="$('addMenu').close()">×</button></div>
+<button class="menu-option" onclick="openCard('word')"><span>📖</span><div><strong>لغت جدید</strong><small>ثبت سریع با وارد کردن کلمه</small></div></button>
+<button class="menu-option" onclick="openBulk()"><span>📚</span><div><strong>افزودن دسته‌جمعی</strong><small>ثبت چندین کلمه به صورت همزمان</small></div></button>
+<button class="menu-option" onclick="openCard('phrase')"><span>💬</span><div><strong>جمله یا اصطلاح</strong><small>جملات و عبارت‌های کاربردی</small></div></button>
+<button class="menu-option" onclick="openNote()"><span>📝</span><div><strong>یادداشت جدید</strong><small>نکات گرامری و آموزشی</small></div></button>
+</dialog>
+
+<dialog id="cardEditor">
+<form id="cardForm">
+<div class="between"><h2 id="cardEditorTitle"></h2><button type="button" class="icon" onclick="$('cardEditor').close()">×</button></div>
+<label for="wordInput"><span id="wordLabel">کلمه *</span></label>
+<input id="wordInput" dir="auto" class="en" maxlength="1000" placeholder="مثلاً Beautiful" autocapitalize="none" autocomplete="off" enterkeyhint="done" required>
+<label for="meaningInput">معنی یا ترجمه<small>اختیاری</small></label>
+<textarea id="meaningInput" maxlength="30000" dir="auto" placeholder="می‌توانی بعداً معنی را وارد کنی..."></textarea>
+<label for="exampleInput">جمله مثال<small>اختیاری</small></label>
+<textarea id="exampleInput" maxlength="5000" dir="auto" class="en" placeholder="What a beautiful day!"></textarea>
+<label for="categoryInput">دسته‌بندی<small>اختیاری</small></label>
+<input id="categoryInput" list="categories" maxlength="100" placeholder="IELTS، زبان عمومی، کتاب...">
+<datalist id="categories"></datalist>
+<label class="check"><input type="checkbox" id="favoriteInput">افزودن به ستاره‌دارها</label>
+<button class="primary full mt" type="submit">ذخیره ✓</button>
+<small class="mt" style="display:block;text-align:center">کارت‌های بدون معنی در صندوق لغات قرار می‌گیرند.</small>
+</form>
+</dialog>
+
+<dialog id="bulkEditor">
+<form id="bulkForm">
+<div class="between"><h2>افزودن دسته‌جمعی</h2><button type="button" class="icon" onclick="$('bulkEditor').close()">×</button></div>
+<p class="muted mt">هر کلمه را در یک خط بنویس. برای ثبت معنی از علامت | استفاده کن.</p>
+<textarea id="bulkText" class="mt en" dir="ltr" placeholder="Amazing
+Wonderful
+Beautiful | زیبا
+Knowledge | دانش
+Experience" required></textarea>
+<label for="bulkCategory">دسته‌بندی<small>اختیاری</small></label>
+<input id="bulkCategory" list="categories" maxlength="100" placeholder="مثلاً درس اول">
+<button class="primary full mt" type="submit">ذخیره همه لغات</button>
+</form>
+</dialog>
+
+<dialog id="noteEditor">
+<form id="noteForm">
+<div class="between"><h2 id="noteEditorTitle"></h2><button type="button" class="icon" onclick="$('noteEditor').close()">×</button></div>
+<label for="noteTitle">عنوان<small>اختیاری</small></label>
+<input id="noteTitle" dir="auto" maxlength="250" placeholder="مثلاً تفاوت Since و For">
+<label for="noteBody">متن یادداشت *</label>
+<textarea id="noteBody" dir="auto" maxlength="30000" placeholder="هر نکته‌ای که یاد گرفتی بنویس..." required></textarea>
+<small id="charCount"></small>
+<label for="noteCategory">دسته‌بندی<small>اختیاری</small></label>
+<input id="noteCategory" list="noteCategories" maxlength="100" placeholder="گرامر، مکالمه، اصطلاحات...">
+<datalist id="noteCategories"></datalist>
+<label>رنگ یادداشت</label>
+<div id="noteColors" class="colors"></div>
+<label class="check"><input type="checkbox" id="notePinned">سنجاق کردن یادداشت</label>
+<label class="check"><input type="checkbox" id="noteReview">افزودن به چرخه مرور لایتنر</label>
+<div id="noteQuestionArea" hidden>
+<label for="noteQuestion">سؤال فلش‌کارت</label>
+<input id="noteQuestion" maxlength="1000" dir="auto" placeholder="مثلاً تفاوت Since و For چیست؟">
+<small>اگر سؤال وارد نکنی، عنوان یادداشت استفاده می‌شود.</small>
+</div>
+<button type="submit" class="primary full mt">ذخیره یادداشت ✓</button>
+</form>
+</dialog>
+
+<dialog id="reader">
+<div class="between"><h2 id="readerTitle" dir="auto"></h2><button class="icon" onclick="$('reader').close()">×</button></div>
+<div id="readerBody" class="note-body" dir="auto"></div>
+<div class="between"><span id="readerTag" class="badge"></span><small id="readerDate"></small></div>
+<button class="primary full mt" id="readerEdit">ویرایش یادداشت</button>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const STORAGE_KEY = "yadino_v3";
+const DAY = 86400000;
+const intervals = [1,3,7,14,30];
+const boxColors = ["#ed6b85","#e9a036","#438af5","#9666ed","#13b58a"];
+const palette = ["#8665e9","#488eed","#17aa86","#e9a333","#e978a2","#808ba5"];
+const typeNames = {word:"لغت",phrase:"جمله",note:"نکته"};
+
+let db = {cards:[],notes:[],activity:{},goal:20,theme:"light"};
+let currentPage = "home";
+let libraryTab = "all";
+let noteTab = "";
+let editingCardId = null;
+let editingType = "word";
+let editingNoteId = null;
+let selectedColor = palette[0];
+let queue = [];
+let reviewDone = 0;
+let reviewTotal = 0;
+let storageBlocked = false;
+let toastTimer;
+
+/* HELPERS */
+function fa(number){return Number(number).toLocaleString("fa-IR");}
+function uid(){
+    if(window.crypto && crypto.randomUUID){return crypto.randomUUID();}
+    return Date.now().toString(36)+Math.random().toString(36).slice(2);
+}
+function normalize(text){
+    return String(text||"").toLowerCase().replace(/ي/g,"ی").replace(/ك/g,"ک").trim();
+}
+function dayKey(date=new Date()){
+    const y=date.getFullYear();
+    const m=String(date.getMonth()+1).padStart(2,"0");
+    const d=String(date.getDate()).padStart(2,"0");
+    return `${y}-${m}-${d}`;
+}
+function formatDate(time){return new Date(time).toLocaleDateString("fa-IR");}
+function toast(message){
+    clearTimeout(toastTimer);
+    $("toast").textContent = message;
+    $("toast").classList.add("show");
+    toastTimer = setTimeout(()=>{$("toast").classList.remove("show");},2800);
+}
+function el(tag,className="",text){
+    const node = document.createElement(tag);
+    if(className) node.className = className;
+    if(text !== undefined) node.textContent = text;
+    return node;
+}
+function button(text,action,className=""){
+    const node = el("button",className,text);
+    node.type = "button";
+    node.onclick = action;
+    return node;
+}
+function emptyBox(title,message,action,label){
+    const box = el("div","empty");
+    box.style.gridColumn = "1/-1";
+    box.append(el("div","big","✦"),el("h3","",title),el("p","",message));
+    if(action){box.append(button(label,action,"primary"));}
+    return box;
+}
+function uniqueCategories(items){
+    return [...new Set(items.map(item=>item.category))].filter(Boolean).sort((a,b)=>a.localeCompare(b,"fa"));
+}
+function makeCard(type,word,meaning="",example="",category="عمومی"){
+    const now = Date.now();
+    return {id:uid(),type,word,meaning,example,category,favorite:false,box:1,created:now,nextReview:now,reviews:0,correct:0,noteId:null};
+}
+function complete(card){return Boolean(card.meaning.trim());}
+function due(card){return complete(card) && card.nextReview <= Date.now();}
+
+/* STORAGE & VALIDATION */
+function validTime(time){return Number.isFinite(time) && Math.abs(time) <= 8640000000000000;}
+function validCard(card){
+    return card &&
+        typeof card.id === "string" && card.id.length > 0 &&
+        ["word","phrase","note"].includes(card.type) &&
+        typeof card.word === "string" && card.word.trim().length > 0 &&
+        typeof card.meaning === "string" &&
+        typeof card.example === "string" &&
+        typeof card.category === "string" &&
+        typeof card.favorite === "boolean" &&
+        Number.isInteger(card.box) && card.box >= 1 && card.box <= 5 &&
+        validTime(card.created) && validTime(card.nextReview) &&
+        Number.isSafeInteger(card.reviews) && card.reviews >= 0 &&
+        Number.isSafeInteger(card.correct) && card.correct >= 0 &&
+        card.correct <= card.reviews &&
+        (card.noteId === null || typeof card.noteId === "string");
+}
+function validNote(note){
+    return note &&
+        typeof note.id === "string" && note.id.length > 0 &&
+        typeof note.title === "string" &&
+        typeof note.body === "string" && note.body.trim().length > 0 &&
+        typeof note.category === "string" &&
+        typeof note.pinned === "boolean" &&
+        palette.includes(note.color) &&
+        validTime(note.created) && validTime(note.updated);
+}
+function validDatabase(data){
+    if(!data || !Array.isArray(data.cards) || !Array.isArray(data.notes) ||
+       !data.cards.every(validCard) || !data.notes.every(validNote)){return false;}
+    if(new Set(data.cards.map(c=>c.id)).size !== data.cards.length){return false;}
+    const noteIds = new Set(data.notes.map(n=>n.id));
+    if(noteIds.size !== data.notes.length){return false;}
+    const linked = data.cards.filter(c=>c.type==="note");
+    if(linked.some(c=>!noteIds.has(c.noteId)) ||
+       new Set(linked.map(c=>c.noteId)).size !== linked.length){return false;}
+    if(!data.activity || typeof data.activity !== "object" || Array.isArray(data.activity)){return false;}
+    for(const [key,value] of Object.entries(data.activity)){
+        if(!/^\d{4}-\d{2}-\d{2}$/.test(key) || !value ||
+           !Number.isSafeInteger(value.total) || !Number.isSafeInteger(value.good) ||
+           value.total < 0 || value.good < 0 || value.good > value.total){return false;}
+    }
+    return Number.isInteger(data.goal) && data.goal >= 1 && data.goal <= 5000 &&
+        ["light","dark"].includes(data.theme);
+}
+function loadData(){
+    try{
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if(raw !== null){
+            const saved = JSON.parse(raw);
+            if(!validDatabase(saved)){throw new Error("Invalid database");}
+            db = saved;
+            return;
+        }
+        /* انتقال اطلاعات نسخه قدیمی */
+        const oldWords = JSON.parse(localStorage.getItem("yadino_words_v1") || "[]");
+        const oldNotes = JSON.parse(localStorage.getItem("yadino_notes_v1") || "[]");
+        const migrated = {
+            ...db,
+            cards:oldWords.map(w=>({...w,type:"word",favorite:false,noteId:null})),
+            notes:oldNotes,
+            theme:localStorage.getItem("yadino_theme") === "dark" ? "dark" : "light"
+        };
+        if(!validDatabase(migrated)){throw new Error("Invalid legacy data");}
+        localStorage.setItem(STORAGE_KEY,JSON.stringify(migrated));
+        db = migrated;
+    }catch(error){
+        storageBlocked = true;
+        alert("اطلاعات مرورگر قابل خواندن یا ذخیره نیست. برای جلوگیری از حذف اطلاعات، ذخیره تغییرات متوقف شد. تنظیمات مرورگر را بررسی کن.");
+    }
+}
+function save(next,restoring=false){
+    if(storageBlocked && !restoring){alert("امکان ذخیره‌سازی وجود ندارد.");return false;}
+    if(!validDatabase(next)){alert("ساختار اطلاعات معتبر نیست.");return false;}
+    try{
+        localStorage.setItem(STORAGE_KEY,JSON.stringify(next));
+        db = next;
+        storageBlocked = false;
+        return true;
+    }catch(error){
+        alert("ذخیره انجام نشد. احتمالاً فضای مرورگر پر یا دسترسی به حافظه غیرفعال است. از اطلاعات فعلی پشتیبان بگیر.");
+        return false;
+    }
+}
+
+/* NAVIGATION & THEME */
+function go(page){
+    currentPage = page;
+    document.querySelectorAll(".page").forEach(section=>{
+        section.classList.toggle("active",section.id === page);
+    });
+    document.querySelectorAll(".nav-button").forEach(nav=>{
+        nav.classList.toggle("active",nav.dataset.page === page);
+    });
+    if(page === "home") renderHome();
+    if(page === "library") renderLibrary();
+    if(page === "notes") renderNotes();
+    if(page === "settings") renderSettings();
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+function refresh(){
+    if(currentPage === "home") renderHome();
+    if(currentPage === "library") renderLibrary();
+    if(currentPage === "notes") renderNotes();
+    if(currentPage === "settings") renderSettings();
+    if(currentPage === "review") startReview();
+}
+function applyTheme(){
+    const dark = db.theme === "dark";
+    document.body.classList.toggle("dark",dark);
+    $("themeButton").textContent = dark ? "☀" : "☾";
+    document.querySelector('meta[name="theme-color"]').content = dark ? "#10111c" : "#7456e8";
+}
+function toggleTheme(){
+    const theme = db.theme === "dark" ? "light" : "dark";
+    if(save({...db,theme})) applyTheme();
+}
+
+/* HOME */
+function getStreak(){
+    const date = new Date();
+    if(!db.activity[dayKey(date)]?.total){date.setDate(date.getDate()-1);}
+    let count = 0;
+    while(db.activity[dayKey(date)]?.total){
+        count++;
+        date.setDate(date.getDate()-1);
+    }
+    return count;
+}
+function renderHome(){
+    const cards = db.cards;
+    const ready = cards.filter(due);
+    const completed = cards.filter(complete);
+    const learned = completed.filter(c=>c.box === 5);
+    const percentage = completed.length ? Math.round(learned.length/completed.length*100) : 0;
+
+    $("todayDate").textContent = new Date().toLocaleDateString("fa-IR",{weekday:"long",day:"numeric",month:"long"});
+    $("homeMessage").textContent =
+        ready.length ? `${fa(ready.length)} کارت منتظر مرور تو هستند.`
+        : cards.length ? "فعلاً کارتی برای مرور نداری."
+        : "اولین لغتت را اضافه کن.";
+    $("totalCount").textContent = fa(cards.filter(c=>c.type === "word").length);
+    $("learnedCount").textContent = fa(learned.length);
+    $("streakCount").textContent = fa(getStreak());
+    $("mastery").textContent = fa(percentage)+"٪";
+    $("ring").style.background = `conic-gradient(#fff ${percentage}%,#ffffff30 0)`;
+    $("inboxCount").textContent = fa(cards.filter(c=>!complete(c)).length);
+    $("phraseCount").textContent = fa(cards.filter(c=>c.type==="phrase").length);
+    $("notesCount").textContent = fa(db.notes.length);
+
+    const today = db.activity[dayKey()]?.total || 0;
+    $("goalText").textContent = `${fa(today)} از ${fa(db.goal)}`;
+    $("goalBar").style.width = Math.min(100,today/db.goal*100)+"%";
+    $("goalMessage").textContent = today >= db.goal
+        ? "عالی بود! به هدف امروزت رسیدی 🎉"
+        : `${fa(db.goal-today)} مرور دیگر تا هدف امروز`;
+
+    $("boxes").replaceChildren();
+    intervals.forEach((days,index)=>{
+        const number = index+1;
+        const count = completed.filter(c=>c.box === number).length;
+        const box = button("",()=>openLibrary("all",String(number)),"box");
+        box.style.setProperty("--box",boxColors[index]);
+        box.append(
+            el("strong","",fa(count)),
+            el("span","",`جعبه ${fa(number)}`),
+            el("small","",`${fa(days)} روز`)
+        );
+        $("boxes").append(box);
+    });
+
+    renderCalendar();
+    renderCardList($("recentList"),[...cards].sort((a,b)=>b.created-a.created).slice(0,4));
+}
+function renderCalendar(){
+    const container = $("calendar");
+    container.replaceChildren();
+    let total = 0;
+    let active = 0;
+    for(let i=90;i>=0;i--){
+        const date = new Date();
+        date.setDate(date.getDate()-i);
+        const count = db.activity[dayKey(date)]?.total || 0;
+        total += count;
+        if(count) active++;
+        const level = count === 0 ? 0 : count < 5 ? 1 : count < 10 ? 2 : count < 20 ? 3 : 4;
+        const text = `${formatDate(date)} — ${fa(count)} مرور`;
+        const day = button("",()=>{$("calendarInfo").textContent = text;},"day");
+        day.dataset.level = level;
+        day.title = text;
+        day.setAttribute("aria-label",text);
+        if(i === 0) day.classList.add("today");
+        container.append(day);
+    }
+    $("activityText").textContent = `${fa(total)} مرور در ${fa(active)} روز فعال`;
+    $("calendarInfo").textContent = "برای مشاهده جزئیات، هر خانه را لمس کن.";
+}
+
+/* LIBRARY */
+function openLibrary(tab="all",box=""){
+    libraryTab = tab;
+    $("search").value = "";
+    $("categoryFilter").value = "";
+    $("boxFilter").value = box;
+    go("library");
+}
+function updateCardCategories(){
+    const categories = uniqueCategories(db.cards);
+    const selected = $("categoryFilter").value;
+    $("categoryFilter").replaceChildren();
+    $("categories").replaceChildren();
+    $("categoryFilter").add(new Option("همه دسته‌ها",""));
+    categories.forEach(category=>{
+        $("categoryFilter").add(new Option(category,category));
+        $("categories").append(new Option(category,category));
+    });
+    if(categories.includes(selected)){$("categoryFilter").value = selected;}
+}
+function renderLibrary(){
+    updateCardCategories();
+    const tabs = [
+        ["all","همه کارت‌ها"],["word","لغات"],["inbox","صندوق لغات"],
+        ["phrase","جملات"],["favorite","⭐ ستاره‌دار"],["note","نکات"]
+    ];
+    $("libraryTabs").replaceChildren();
+    tabs.forEach(([key,title])=>{
+        const tab = button(title,()=>{
+            libraryTab = key;
+            $("boxFilter").value = "";
+            renderLibrary();
+        },"tab");
+        tab.classList.toggle("active",libraryTab===key);
+        $("libraryTabs").append(tab);
+    });
+
+    const search = normalize($("search").value);
+    const category = $("categoryFilter").value;
+    const box = $("boxFilter").value;
+
+    const filtered = db.cards.filter(card=>{
+        if(libraryTab === "favorite" && !card.favorite) return false;
+        if(libraryTab === "inbox" && complete(card)) return false;
+        if(["word","phrase","note"].includes(libraryTab) && card.type !== libraryTab) return false;
+        if(category && category !== card.category) return false;
+        if(box === "due" && !due(card)) return false;
+        if(box && box !== "due" && (!complete(card) || card.box !== Number(box))) return false;
+        const text = normalize(card.word+" "+card.meaning+" "+card.example+" "+card.category);
+        return !search || text.includes(search);
+    }).sort((a,b)=>b.created-a.created);
+
+    $("libraryCount").textContent = `${fa(filtered.length)} کارت`;
+    renderCardList($("libraryList"),filtered);
+}
+function renderCardList(container,cards){
+    container.replaceChildren();
+    if(!cards.length){
+        container.append(emptyBox("کارتی پیدا نشد","یک کارت جدید اضافه کن یا فیلترها را تغییر بده.",openAddMenu,"+ افزودن کارت"));
+        return;
+    }
+    cards.forEach(card=>{
+        const item = el("article","item");
+        const head = el("div","between");
+        const title = el("h3","grow",card.word);
+        title.dir = "auto";
+        const star = button(card.favorite ? "★" : "☆",()=>toggleFavorite(card.id),"icon");
+        star.style.color = card.favorite ? "#e8a12f" : "var(--muted)";
+        star.setAttribute("aria-label","ستاره‌دار کردن");
+        head.append(title,star);
+        item.append(head);
+
+        if(complete(card)){
+            const meaning = el("p","",card.meaning.length > 350 ? card.meaning.slice(0,350)+"…" : card.meaning);
+            meaning.dir = "auto";
+            item.append(meaning);
+        }
+        if(card.example){
+            const example = el("p","example en",card.example);
+            example.dir = "auto";
+            item.append(example);
+        }
+
+        const badges = el("div","badges");
+        badges.append(el("span","badge",typeNames[card.type]),el("span","badge",card.category));
+        if(complete(card)){
+            badges.append(el("span","badge",`جعبه ${fa(card.box)}`));
+            badges.append(el("span",due(card) ? "badge ready" : "badge",due(card) ? "آماده مرور" : "مرور: "+formatDate(card.nextReview)));
+        }else{
+            badges.append(el("span","badge pending","بدون معنی"));
+        }
+        item.append(badges);
+
+        const actions = el("div","actions");
+        if(card.type !== "note"){
+            actions.append(button("🔊 تلفظ",()=>speak(card.word)));
+        }else{
+            actions.append(button("مطالعه",()=>readNote(card.noteId)));
+        }
+        actions.append(
+            button(complete(card) ? "ویرایش" : "تکمیل معنی",()=>editCard(card)),
+            button("حذف",()=>deleteCard(card.id),"delete danger")
+        );
+        item.append(actions);
+        container.append(item);
+    });
+}
+function toggleFavorite(id){
+    const cards = db.cards.map(card=>card.id === id ? {...card,favorite:!card.favorite} : card);
+    if(save({...db,cards})) refresh();
+}
+$("search").addEventListener("input",renderLibrary);
+$("categoryFilter").addEventListener("change",renderLibrary);
+$("boxFilter").addEventListener("change",renderLibrary);
+
+/* CARD EDITOR */
+function openAddMenu(){$("addMenu").showModal();}
+function openCard(type="word",id=null){
+    $("addMenu").close();
+    editingType = type;
+    editingCardId = id;
+    $("cardForm").reset();
+    updateCardCategories();
+    $("cardEditorTitle").textContent = id ? "ویرایش کارت" : type === "phrase" ? "افزودن جمله یا اصطلاح" : "افزودن لغت جدید";
+    $("wordLabel").textContent = type === "phrase" ? "جمله یا اصطلاح *" : "کلمه *";
+    $("wordInput").placeholder = type === "phrase" ? "مثلاً Take your time." : "مثلاً Beautiful";
+    if(id){
+        const card = db.cards.find(c=>c.id===id);
+        if(!card) return;
+        $("wordInput").value = card.word;
+        $("meaningInput").value = card.meaning;
+        $("exampleInput").value = card.example;
+        $("categoryInput").value = card.category;
+        $("favoriteInput").checked = card.favorite;
+    }
+    $("cardEditor").showModal();
+    $("wordInput").focus();
+}
+function editCard(card){
+    if(card.type === "note"){openNote(card.noteId);}
+    else{openCard(card.type,card.id);}
+}
+$("wordInput").addEventListener("keydown",event=>{
+    if(event.key === "Enter" && !event.isComposing){
+        event.preventDefault();
+        $("cardForm").requestSubmit();
+    }
+});
+$("cardForm").addEventListener("submit",event=>{
+    event.preventDefault();
+    const word = $("wordInput").value.trim();
+    const meaning = $("meaningInput").value.trim();
+    const example = $("exampleInput").value.trim();
+    const category = $("categoryInput").value.trim() || "عمومی";
+    const favorite = $("favoriteInput").checked;
+
+    if(!word){alert("فقط وارد کردن کلمه ضروری است.");return;}
+
+    const duplicate = db.cards.some(card=>
+        card.id !== editingCardId && card.type === editingType &&
+        normalize(card.word) === normalize(word)
+    );
+    if(duplicate && !confirm("این مورد قبلاً ذخیره شده است. دوباره اضافه شود؟")){return;}
+
+    let cards;
+    if(editingCardId){
+        cards = db.cards.map(card=>{
+            if(card.id !== editingCardId) return card;
+            const reset = !meaning || !complete(card) || normalize(card.word) !== normalize(word);
+            return {
+                ...card,word,meaning,example,category,favorite,
+                box:reset ? 1 : card.box,
+                nextReview:reset ? Date.now() : card.nextReview
+            };
+        });
+    }else{
+        const card = makeCard(editingType,word,meaning,example,category);
+        card.favorite = favorite;
+        cards = [...db.cards,card];
+    }
+    if(!save({...db,cards})) return;
+    $("cardEditor").close();
+    refresh();
+    toast(!meaning ? "در صندوق لغات ذخیره شد ✓" : "کارت ذخیره شد ✓");
+});
+function deleteCard(id){
+    const card = db.cards.find(c=>c.id===id);
+    if(!card) return;
+    const message = card.type === "note"
+        ? "کارت از چرخه مرور حذف شود؟ اصل یادداشت باقی می‌ماند."
+        : `«${card.word}» حذف شود؟`;
+    if(!confirm(message)) return;
+    const cards = db.cards.filter(c=>c.id!==id);
+    if(save({...db,cards})){
+        refresh();
+        toast("کارت حذف شد.");
+    }
+}
+
+/* BULK ADD */
+function openBulk(){
+    $("addMenu").close();
+    $("bulkForm").reset();
+    updateCardCategories();
+    $("bulkEditor").showModal();
+    $("bulkText").focus();
+}
+$("bulkForm").addEventListener("submit",event=>{
+    event.preventDefault();
+    const lines = $("bulkText").value.split(/\r?\n/);
+    const category = $("bulkCategory").value.trim() || "عمومی";
+    const existing = new Set(db.cards.filter(c=>c.type==="word").map(c=>normalize(c.word)));
+    const fresh = [];
+    let skipped = 0;
+    lines.forEach(line=>{
+        const parts = line.split("|");
+        const word = parts.shift().trim();
+        const meaning = parts.join("|").trim();
+        if(!word) return;
+        const key = normalize(word);
+        if(existing.has(key) || word.length > 1000 || meaning.length > 30000){
+            skipped++;
+            return;
+        }
+        existing.add(key);
+        fresh.push(makeCard("word",word,meaning,"",category));
+    });
+    if(!fresh.length){alert("لغت جدیدی برای افزودن پیدا نشد.");return;}
+    const cards = [...db.cards,...fresh];
+    if(!save({...db,cards})) return;
+    $("bulkEditor").close();
+    refresh();
+    toast(`${fa(fresh.length)} لغت ذخیره شد` + (skipped ? `؛ ${fa(skipped)} مورد رد شد.` : " ✓"));
+});
+
+/* LEITNER REVIEW */
+function startReview(){
+    const filter = $("reviewType").value;
+    queue = db.cards.filter(card=>{
+        if(!due(card)) return false;
+        if(filter === "all") return true;
+        if(filter === "favorite") return card.favorite;
+        return card.type === filter;
+    }).sort((a,b)=>a.nextReview-b.nextReview).map(card=>card.id);
+    reviewTotal = queue.length;
+    reviewDone = 0;
+    go("review");
+    renderReview();
+}
+function currentCard(){return db.cards.find(card=>card.id===queue[0]);}
+function renderReview(){
+    const card = currentCard();
+    const inner = $("flash").querySelector(".flash-inner");
+    inner.style.transition = "none";
+    $("flash").classList.remove("flip");
+    void inner.offsetWidth;
+    inner.style.transition = "";
+    $("answers").hidden = true;
+    $("reveal").hidden = false;
+    $("flash").setAttribute("aria-label","نمایش پاسخ");
+
+    if(!card){
+        $("reviewContent").hidden = true;
+        $("reviewEmpty").hidden = false;
+        $("reviewSummary").textContent = reviewDone
+            ? `${fa(reviewDone)} کارت را مرور کردی. عالی بود!`
+            : "در این دسته فعلاً کارت آماده مرور وجود ندارد.";
+        return;
+    }
+    $("reviewContent").hidden = false;
+    $("reviewEmpty").hidden = true;
+
+    const reverse = $("reviewDirection").value === "reverse";
+    const front = reverse ? card.meaning : card.word;
+    const back = reverse ? card.word : card.meaning;
+    $("frontText").textContent = front;
+    $("backText").textContent = back;
+    $("frontText").classList.toggle("long",front.length>100);
+    $("backText").classList.toggle("long",back.length>100);
+    $("backExample").textContent = card.example;
+    $("frontTag").textContent = typeNames[card.type]+" • "+card.category;
+    $("reviewBox").textContent = `جعبه ${fa(card.box)}`;
+    $("reviewCounter").textContent = `کارت ${fa(reviewDone+1)} از ${fa(reviewTotal)}`;
+    $("reviewBar").style.width = `${reviewDone/reviewTotal*100}%`;
+    $("hardDays").textContent = fa(intervals[card.box-1])+" روز";
+    $("goodDays").textContent = fa(intervals[Math.min(card.box,4)])+" روز";
+    $("reviewSpeak").hidden = card.type === "note" || reverse;
+}
+function flipCard(){
+    const card = currentCard();
+    if(!card) return;
+    const flipped = $("flash").classList.toggle("flip");
+    $("answers").hidden = !flipped;
+    $("reveal").hidden = flipped;
+    $("reviewSpeak").hidden = card.type === "note" || ($("reviewDirection").value === "reverse" && !flipped);
+    $("flash").setAttribute("aria-label",flipped ? "نمایش سؤال" : "نمایش پاسخ");
+}
+function answer(type){
+    const card = currentCard();
+    if(!card || $("answers").hidden) return;
+    const updated = {...card,reviews:card.reviews+1};
+    if(type === "again"){
+        updated.box = 1;
+        updated.nextReview = Date.now()+600000;
+    }else if(type === "hard"){
+        updated.nextReview = Date.now()+intervals[card.box-1]*DAY;
+    }else if(type === "good"){
+        updated.box = Math.min(5,card.box+1);
+        updated.correct++;
+        updated.nextReview = Date.now()+intervals[updated.box-1]*DAY;
+    }else{
+        return;
+    }
+    const cards = db.cards.map(item=>item.id === card.id ? updated : item);
+    const key = dayKey();
+    const old = db.activity[key] || {total:0,good:0};
+    const activity = {
+        ...db.activity,
+        [key]:{total:old.total+1,good:old.good+(type==="good" ? 1 : 0)}
+    };
+    if(!save({...db,cards,activity})) return;
+    queue.shift();
+    reviewDone++;
+    renderReview();
+    if(activity[key].total === db.goal){toast("به هدف امروزت رسیدی! 🎉");}
+}
+function editCurrent(){
+    const card = currentCard();
+    if(card) editCard(card);
+}
+$("flash").addEventListener("click",flipCard);
+$("flash").addEventListener("keydown",event=>{
+    if(event.key === " " || event.key === "Enter"){
+        event.preventDefault();
+        flipCard();
+    }
+});
+$("reviewType").addEventListener("change",startReview);
+$("reviewDirection").addEventListener("change",renderReview);
+
+/* PRONUNCIATION */
+function speak(text){
+    if(!("speechSynthesis" in window)){
+        toast("تلفظ صوتی در این مرورگر پشتیبانی نمی‌شود.");
+        return;
+    }
+    window.speechSynthesis.cancel();
+    const speech = new SpeechSynthesisUtterance(text);
+    speech.lang = "en-US";
+    speech.rate = .85;
+    speech.pitch = 1;
+    speech.onerror = event=>{
+        if(!["canceled","interrupted"].includes(event.error)){
+            toast("امکان پخش تلفظ وجود ندارد.");
+        }
+    };
+    window.speechSynthesis.speak(speech);
+}
+function speakCurrent(){
+    const card = currentCard();
+    if(card) speak(card.word);
+}
+
+/* NOTES */
+function renderNotes(){
+    const categories = uniqueCategories(db.notes);
+    if(noteTab && !categories.includes(noteTab)){noteTab = "";}
+    $("noteTabs").replaceChildren();
+    ["",...categories].forEach(category=>{
+        const tab = button(category || "همه یادداشت‌ها",()=>{
+            noteTab = category;
+            renderNotes();
+        },"tab");
+        tab.classList.toggle("active",noteTab===category);
+        $("noteTabs").append(tab);
+    });
+    $("notesMessage").textContent = db.notes.length
+        ? `${fa(db.notes.length)} یادداشت در دفترچه داری.`
+        : "هر نکته‌ای که یاد می‌گیری اینجا ثبت کن.";
+
+    const search = normalize($("noteSearch").value);
+    const notes = db.notes.filter(note=>{
+        if(noteTab && note.category !== noteTab) return false;
+        const text = normalize(note.title+" "+note.body+" "+note.category);
+        return !search || text.includes(search);
+    }).sort((a,b)=>Number(b.pinned)-Number(a.pinned) || b.updated-a.updated);
+
+    const container = $("notesList");
+    container.replaceChildren();
+    if(!notes.length){
+        container.append(emptyBox("یادداشتی پیدا نشد","گرامر و نکات مهم زبان را اینجا ثبت کن.",()=>openNote(),"+ یادداشت جدید"));
+        return;
+    }
+    notes.forEach(note=>{
+        const article = el("article","panel note");
+        article.style.setProperty("--note",note.color);
+        const head = el("div","between");
+        const title = el("h3","grow",note.title || "بدون عنوان");
+        title.dir = "auto";
+        const pin = button("📌",()=>pinNote(note.id),note.pinned ? "pin active" : "pin");
+        pin.setAttribute("aria-label","سنجاق کردن");
+        head.append(title,pin);
+
+        const body = el("div","note-text",note.body);
+        body.dir = "auto";
+
+        const footer = el("div","between wrap");
+        footer.append(el("span","badge",note.category),el("small","",formatDate(note.updated)));
+        const linked = db.cards.some(card=>card.type==="note" && card.noteId===note.id);
+        if(linked){footer.append(el("span","badge ready","در چرخه مرور"));}
+
+        const actions = el("div","actions");
+        actions.append(
+            button("مطالعه",()=>readNote(note.id)),
+            button("ویرایش",()=>openNote(note.id)),
+            button("حذف",()=>deleteNote(note.id),"delete danger")
+        );
+        article.append(head,body,footer,actions);
+        container.append(article);
+    });
+}
+function renderColors(){
+    $("noteColors").replaceChildren();
+    palette.forEach((color,index)=>{
+        const option = button("",()=>{
+            selectedColor = color;
+            renderColors();
+        },"color");
+        option.style.setProperty("--color",color);
+        option.setAttribute("aria-label","رنگ "+fa(index+1));
+        option.classList.toggle("selected",selectedColor === color);
+        $("noteColors").append(option);
+    });
+}
+function openNote(id=null){
+    $("addMenu").close();
+    editingNoteId = id;
+    $("noteForm").reset();
+    selectedColor = palette[0];
+    $("noteEditorTitle").textContent = id ? "ویرایش یادداشت" : "یادداشت جدید";
+    const categories = ["گرامر","مکالمه","تلفظ","اصطلاحات","اشتباهات رایج","نکات کاربردی","آیلتس",...uniqueCategories(db.notes)];
+    $("noteCategories").replaceChildren();
+    [...new Set(categories)].forEach(category=>{
+        $("noteCategories").append(new Option(category,category));
+    });
+    if(id){
+        const note = db.notes.find(n=>n.id===id);
+        if(!note) return;
+        $("noteTitle").value = note.title;
+        $("noteBody").value = note.body;
+        $("noteCategory").value = note.category;
+        $("notePinned").checked = note.pinned;
+        selectedColor = note.color;
+        const linked = db.cards.find(card=>card.type==="note" && card.noteId===id);
+        $("noteReview").checked = Boolean(linked);
+        $("noteQuestion").value = linked?.word || "";
+    }
+    updateNoteQuestion();
+    updateCharCount();
+    renderColors();
+    $("noteEditor").showModal();
+    $("noteTitle").focus();
+}
+function updateNoteQuestion(){$("noteQuestionArea").hidden = !$("noteReview").checked;}
+function updateCharCount(){$("charCount").textContent = `${fa($("noteBody").value.length)} نویسه`;}
+$("noteReview").addEventListener("change",updateNoteQuestion);
+$("noteBody").addEventListener("input",updateCharCount);
+$("noteSearch").addEventListener("input",renderNotes);
+
+$("noteForm").addEventListener("submit",event=>{
+    event.preventDefault();
+    const title = $("noteTitle").value.trim();
+    const body = $("noteBody").value.trim();
+    const category = $("noteCategory").value.trim() || "عمومی";
+    const pinned = $("notePinned").checked;
+    const review = $("noteReview").checked;
+    const question = $("noteQuestion").value.trim() || title;
+
+    if(!body){alert("متن یادداشت را وارد کن.");return;}
+    if(review && !question){alert("برای مرور، سؤال یا عنوان یادداشت را وارد کن.");return;}
+
+    const old = db.notes.find(n=>n.id===editingNoteId);
+    const note = {
+        id:old?.id || uid(),
+        title,body,category,pinned,
+        color:selectedColor,
+        created:old?.created || Date.now(),
+        updated:Date.now()
+    };
+    const notes = old ? db.notes.map(n=>n.id===note.id ? note : n) : [...db.notes,note];
+
+    let cards = [...db.cards];
+    const linked = cards.find(card=>card.type==="note" && card.noteId===note.id);
+
+    if(review){
+        if(linked){
+            const changed = linked.word !== question || linked.meaning !== body;
+            cards = cards.map(card=>card.id === linked.id
+                ? {
+                    ...card,
+                    word:question,
+                    meaning:body,
+                    category,
+                    box:changed ? 1 : card.box,
+                    nextReview:changed ? Date.now() : card.nextReview
+                }
+                : card);
+        }else{
+            const card = makeCard("note",question,body,"",category);
+            card.noteId = note.id;
+            cards.push(card);
+        }
+    }else if(linked){
+        if(!confirm("کارت مرور این یادداشت و زمان‌بندی آن حذف شود؟")) return;
+        cards = cards.filter(card=>card.id!==linked.id);
+    }
+
+    if(!save({...db,notes,cards})) return;
+    $("noteEditor").close();
+    noteTab = "";
+    $("noteSearch").value = "";
+    refresh();
+    toast(review ? "یادداشت و فلش‌کارت ذخیره شدند ✓" : "یادداشت ذخیره شد ✓");
+});
+function pinNote(id){
+    const notes = db.notes.map(note=>note.id===id ? {...note,pinned:!note.pinned} : note);
+    if(save({...db,notes})) renderNotes();
+}
+function readNote(id){
+    const note = db.notes.find(n=>n.id===id);
+    if(!note) return;
+    $("readerTitle").textContent = note.title || "بدون عنوان";
+    $("readerBody").textContent = note.body;
+    $("readerTag").textContent = note.category;
+    $("readerDate").textContent = formatDate(note.updated);
+    $("readerEdit").onclick = ()=>{
+        $("reader").close();
+        openNote(id);
+    };
+    $("reader").showModal();
+}
+function deleteNote(id){
+    if(!confirm("یادداشت و فلش‌کارت مرتبط با آن حذف شوند؟")) return;
+    const notes = db.notes.filter(note=>note.id!==id);
+    const cards = db.cards.filter(card=>!(card.type==="note" && card.noteId===id));
+    if(save({...db,notes,cards})){
+        refresh();
+        toast("یادداشت حذف شد.");
+    }
+}
+
+/* SETTINGS */
+function saveGoal(){
+    const goal = Number($("goalInput").value);
+    if(!Number.isInteger(goal) || goal<1 || goal>5000){
+        alert("عددی بین ۱ تا ۵۰۰۰ وارد کن.");
+        return;
+    }
+    if(save({...db,goal})){toast("هدف روزانه ذخیره شد ✓");}
+}
+function renderSettings(){
+    $("goalInput").value = db.goal;
+    const total = db.cards.reduce((sum,card)=>sum+card.reviews,0);
+    const good = db.cards.reduce((sum,card)=>sum+card.correct,0);
+    const success = total ? Math.round(good/total*100) : 0;
+    const rows = [
+        ["کل کارت‌ها",fa(db.cards.length)],
+        ["کارت‌های آماده مرور",fa(db.cards.filter(due).length)],
+        ["لغات بدون معنی",fa(db.cards.filter(c=>!complete(c)).length)],
+        ["تعداد یادداشت‌ها",fa(db.notes.length)],
+        ["مرورهای کارت‌های موجود",fa(total)],
+        ["پاسخ‌های بلد بودم",fa(good)],
+        ["درصد موفقیت",fa(success)+"٪"],
+        ["روزهای متوالی",fa(getStreak())]
+    ];
+    $("statsDetails").replaceChildren();
+    rows.forEach(([title,value])=>{
+        const row = el("div","between");
+        row.style.padding = "8px 0";
+        row.append(el("small","",title),el("strong","",value));
+        $("statsDetails").append(row);
+    });
+}
+
+/* BACKUP & RESTORE */
+function exportBackup(){
+    if(storageBlocked){alert("اطلاعات اصلی قابل خواندن نیست.");return;}
+    const data = {app:"Yadino",version:3,exportedAt:new Date().toISOString(),data:db};
+    const blob = new Blob([JSON.stringify(data,null,2)],{type:"application/json;charset=utf-8"});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `Yadino-${dayKey()}.json`;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),3000);
+    toast("فایل پشتیبان آماده شد.");
+}
+$("importFile").addEventListener("change",async event=>{
+    const file = event.target.files[0];
+    if(!file) return;
+    try{
+        const backup = JSON.parse(await file.text());
+        let data;
+        if(backup.app==="Yadino" && backup.version===3){
+            data = backup.data;
+        }else if(backup.app==="Yadino" && backup.version===1 && Array.isArray(backup.words)){
+            data = {
+                ...db,
+                cards:[
+                    ...db.cards.filter(c=>c.type!=="word"),
+                    ...backup.words.map(w=>({...w,type:"word",favorite:false,noteId:null}))
+                ]
+            };
+        }else if(backup.app==="YadinoNotes" && backup.version===1 && Array.isArray(backup.notes)){
+            data = {
+                ...db,
+                notes:backup.notes,
+                cards:db.cards.filter(c=>c.type!=="note")
+            };
+        }else{
+            throw new Error("Unknown file");
+        }
+        if(!validDatabase(data)){throw new Error("Invalid data");}
+        const approved = confirm(
+            `${fa(data.cards.length)} کارت و ${fa(data.notes.length)} یادداشت پس از بازیابی وجود خواهد داشت. اطلاعات مربوط به این پشتیبان جایگزین داده‌های فعلی می‌شود. ادامه می‌دهی؟`
+        );
+        if(!approved) return;
+        if(save(data,true)){
+            applyTheme();
+            go("home");
+            toast("اطلاعات با موفقیت بازیابی شد ✓");
+        }
+    }catch(error){
+        alert("فایل پشتیبان معتبر نیست یا قابل خواندن نیست.");
+    }finally{
+        event.target.value = "";
+    }
+});
+
+/* SAMPLE CONTENT */
+function addSamples(){
+    const samples = [
+        ["word","Opportunity","فرصت","Every day is a new opportunity.","IELTS"],
+        ["word","Confidence","اعتماد به نفس","She spoke with confidence.","زبان عمومی"],
+        ["word","Nevertheless","","","زبان عمومی"],
+        ["word","Extraordinary","فوق‌العاده، خارق‌العاده","It was an extraordinary experience.","زبان عمومی"],
+        ["phrase","Take your time.","عجله نکن، با خیال راحت.","","مکالمه"],
+        ["phrase","It's up to you.","بستگی به خودت دارد.","","مکالمه"]
+    ];
+    const cards = [...db.cards];
+    const notes = [...db.notes];
+    let count = 0;
+    samples.forEach(sample=>{
+        const exists = cards.some(card=>normalize(card.word)===normalize(sample[1]));
+        if(!exists){
+            cards.push(makeCard(...sample));
+            count++;
+        }
+    });
+    const title = "تفاوت Since و For";
+    if(!notes.some(note=>note.title===title)){
+        const note = {
+            id:uid(),
+            title,
+            body:"از Since برای اشاره به نقطه شروع زمان و از For برای اشاره به طول مدت استفاده می‌کنیم.\n\nI have lived here since 2020.\n\nI have lived here for three years.",
+            category:"گرامر",
+            pinned:true,
+            color:palette[0],
+            created:Date.now(),
+            updated:Date.now()
+        };
+        notes.push(note);
+        const card = makeCard("note","تفاوت Since و For چیست؟",note.body,"","گرامر");
+        card.noteId = note.id;
+        cards.push(card);
+        count++;
+    }
+    if(!count){toast("نمونه‌ها قبلاً اضافه شده‌اند.");return;}
+    if(save({...db,cards,notes})){
+        renderSettings();
+        toast("محتوای نمونه اضافه شد ✓");
+    }
+}
+
+/* START */
+loadData();
+applyTheme();
+renderHome();
+document.addEventListener("visibilitychange",()=>{
+    if(document.visibilityState==="visible"){
+        if(currentPage==="home") renderHome();
+        if(currentPage==="library") renderLibrary();
+    }
+});
+setInterval(()=>{if(currentPage==="home") renderHome();},60000);
+
+/* PWA */
+if("serviceWorker" in navigator){
+    window.addEventListener("load",()=>{
+        navigator.serviceWorker.register("sw.js").catch(()=>{});
+    });
+}
+</script>
+</body>
+</html>
